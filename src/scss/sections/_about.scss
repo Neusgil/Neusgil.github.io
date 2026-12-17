@@ -10,7 +10,7 @@
   scroll-margin-top: 4.5rem;
   background-color: $color-relief;
   border-bottom: 1px solid $color-line;
-  padding-block: 4.5rem;
+  padding: 19.5rem 0 4.5rem;
   overflow: hidden;
 
   @include respond(md) {
@@ -32,12 +32,12 @@
   }
 
   &__relief-img {
-    width: 310px;
+    width: 300px;
     height: auto;
     object-fit: contain;
-    margin-top: -0.5rem;
-    opacity: 0.54;
-    filter: contrast(1.08) brightness(1);
+    margin-top: 1.5rem;
+    opacity: 0.72;
+    filter: contrast(1.12) brightness(1.04);
     -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 45%, transparent 94%);
     mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 45%, transparent 94%);
     transition: opacity 0.45s ease, filter 0.45s ease, transform 0.35s ease-out;
@@ -77,9 +77,10 @@
     pointer-events: none;
     background: linear-gradient(
       180deg,
-      rgba(0, 36, 47, 0.2) 0%,
-      rgba(0, 36, 47, 0.84) 42%,
-      rgba(2, 22, 30, 0.96) 100%
+      rgba(0, 36, 47, 0.04) 0%,
+      rgba(0, 36, 47, 0.14) 240px,
+      rgba(0, 36, 47, 0.86) 320px,
+      rgba(2, 22, 30, 0.96) 440px
     );
 
     @include respond(md) {
@@ -99,13 +100,17 @@
   }
 
   &__header {
-    margin-bottom: 2.25rem;
+    margin-bottom: 1.5rem;
+
+    @include respond(md) {
+      margin-bottom: 2.25rem;
+    }
   }
 
   &__layout {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: start;
 
     @include respond(md) {
@@ -115,7 +120,7 @@
   }
 
   &__space {
-    min-height: 13rem;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
