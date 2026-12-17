@@ -35,6 +35,7 @@ export const I18N = {
     lblOutcome: '03 · Resultado',
     contactKicker: 'Hablemos',
     contactTitle: '¿Construimos algo juntos?',
+    footerMailApp: 'Abrir correo ↗',
   },
   en: {
     pageTitle: 'Neus Gil — Frontend Developer & Full Stack Student',
@@ -72,5 +73,6 @@ export const I18N = {
     lblOutcome: '03 · Outcome',
     contactKicker: "Let's Connect",
     contactTitle: 'Shall we build something together?',
+    footerMailApp: 'Open mail app ↗',
   },
 };
