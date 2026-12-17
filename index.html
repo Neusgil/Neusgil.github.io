@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neus Gil — Frontend Developer &amp; Full Stack Student</title>
+  <meta
+    name="description"
+    content="Portfolio de Neus Gil, desarrolladora Frontend en Madrid (remoto). Arquitectura HTML5, Sass (7-1 & BEM), JavaScript ES6+, Vite, accesibilidad WCAG 2.2 AA y SEO técnico."
+  />
+  <meta name="author" content="Neus Gil" />
+  <meta name="theme-color" content="#021218" />
+  <link rel="canonical" href="https://neusgil.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neusgil.github.io/" />
+  <meta property="og:title" content="Neus Gil — Frontend Developer" />
+  <meta
+    property="og:description"
+    content="Interfaces limpias, responsive y accesibles con HTML5, Sass (7-1 & BEM), JavaScript ES6+ y Vite."
+  />
+  <meta property="og:image" content="https://neusgil.github.io/images/project-co-wecan-lab.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Editorial & Modern Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Structured Data (Technical SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Neus Gil",
+      "alternateName": "María Nieves Cañete Gil",
+      "jobTitle": "Frontend Developer",
+      "url": "https://neusgil.github.io/",
+      "email": "mailto:neussandra@outlook.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madrid",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://github.com/Neusgil",
+        "https://www.linkedin.com/in/neus-gil-dev"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Saltar al contenido</a>
+
+  <!-- Theatrical Double-Curtain Transition -->
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div class="curtain__half curtain__half--left"></div>
+    <div class="curtain__half curtain__half--right"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: OPEN MINIMALIST COVER (CONTACT FIRST -> STAR 3.6s) -->
+  <!-- ========================================================= -->
+  <section id="view-cover" class="cover cover--playing" aria-label="Brand Introduction">
+    <canvas id="cover-canvas" class="cover__canvas" aria-hidden="true"></canvas>
+    <div class="cover__frame" aria-hidden="true"></div>
+
+    <div class="cover__topbar">
+      <span class="cover__brand-tag">
+        <span class="cover__dot" aria-hidden="true"></span>
+        <span>NEUS GIL · MADRID</span>
+      </span>
+
+      <div class="cover__top-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-toggle__btn" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="btn-skip-cover" type="button" class="cover__skip" data-i18n="coverSkip">
+          Saltar →
+        </button>
+      </div>
+    </div>
+
+    <div class="cover__center">
+      <!-- Snowflake Version A ("La Estrella"): draws at 0.9s & explodes at ~3.6s -->
+      <div id="star-hub" class="cover__star-hub" aria-hidden="true">
+        <div class="cover__blast-ring cover__blast-ring--1"></div>
+        <div class="cover__blast-ring cover__blast-ring--2"></div>
+        <div class="cover__blast-ring cover__blast-ring--3"></div>
+
+        <div class="cover__star-core">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="cover__star-stroke" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#d3bc96" />
+              <line x1="13.6" y1="29" x2="86.4" y2="71" stroke="#d3bc96" />
+              <line x1="86.4" y1="29" x2="13.6" y2="71" stroke="#d3bc96" />
+              <polygon points="50,33 64.7,41.5 64.7,58.5 50,67 35.3,58.5 35.3,41.5" stroke="#e08250" stroke-width="2.3" />
+              <polyline points="42,19 50,27 58,19" stroke="#5eb2c7" />
+              <polyline points="42,81 50,73 58,81" stroke="#5eb2c7" />
+              <polyline points="20,41 30,38.5 27.5,28.5" stroke="#5eb2c7" />
+              <polyline points="80,59 70,61.5 72.5,71.5" stroke="#5eb2c7" />
+              <polyline points="72.5,28.5 70,38.5 80,41" stroke="#5eb2c7" />
+              <polyline points="27.5,71.5 30,61.5 20,59" stroke="#5eb2c7" />
+            </g>
+            <circle cx="50" cy="50" r="4.4" fill="#e08250" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Identity & Contact Appear FIRST (0.08s - 0.86s) -->
+      <div class="cover__title-wrap">
+        <h1 class="cover__title title-sheen">NEUS GIL</h1>
+      </div>
+
+      <p class="cover__role" data-i18n="coverRole">
+        Frontend Developer · Full Stack Student
+      </p>
+
+      <div class="cover__contact">
+        <button id="btn-copy-email" type="button" class="cover__email-btn" aria-live="polite">
+          <span class="cover__email-icon" aria-hidden="true">✉</span>
+          <span id="copy-email-label">neussandra@outlook.com</span>
+        </button>
+        <span class="cover__sep" aria-hidden="true">|</span>
+        <a
+          href="https://www.linkedin.com/in/neus-gil-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cover__ext-link"
+        >
+          LinkedIn ↗
+        </a>
+        <span class="cover__sep" aria-hidden="true">|</span>
+        <a
+          href="https://github.com/Neusgil"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cover__ext-link"
+        >
+          GitHub ↗
+        </a>
+      </div>
+
+      <div class="cover__motto" aria-label="Code, Create, Learn, Grow">
+        <span>Code</span>
+        <span aria-hidden="true">·</span>
+        <span>Create</span>
+        <span aria-hidden="true">·</span>
+        <span>Learn</span>
+        <span aria-hidden="true">·</span>
+        <span>Grow</span>
+      </div>
+
+      <div class="cover__cta">
+        <button id="btn-enter-portfolio" type="button" class="btn btn--primary" data-i18n="enterPortfolio">
+          Entrar al Portfolio →
+        </button>
+      </div>
+    </div>
+
+    <!-- Subtle 1px Progress Filament + Discreet Replay Icon -->
+    <div class="cover__bottom">
+      <div class="cover__filament-track" aria-hidden="true">
+        <div class="cover__filament-fill"></div>
+      </div>
+      <button
+        id="btn-replay-cover"
+        type="button"
+        class="cover__replay"
+        aria-label="Repetir introducción"
+        title="Repetir introducción"
+      >
+        ↺
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: MAIN PORTFOLIO HOME                               -->
+  <!-- ========================================================= -->
+  <div id="view-home" class="is-hidden">
+    <header class="site-header">
+      <nav class="site-header__inner" aria-label="Primary">
+        <div class="site-header__group">
+          <a href="#about" class="site-header__link" data-i18n="navAbout">Sobre mí</a>
+          <a href="#work" class="site-header__link" data-i18n="navWork">Proyectos</a>
+        </div>
+
+        <button
+          id="home-logo-btn"
+          type="button"
+          class="site-header__logo"
+          aria-label="Volver al Cover de presentación"
+          title="Ver Cover de presentación"
+        >
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#d3bc96" />
+              <line x1="13.6" y1="29" x2="86.4" y2="71" stroke="#d3bc96" />
+              <line x1="86.4" y1="29" x2="13.6" y2="71" stroke="#d3bc96" />
+              <polygon points="50,33 64.7,41.5 64.7,58.5 50,67 35.3,58.5 35.3,41.5" stroke="#e08250" stroke-width="2.5" />
+              <polyline points="42,19 50,27 58,19" stroke="#5eb2c7" />
+              <polyline points="42,81 50,73 58,81" stroke="#5eb2c7" />
+              <polyline points="20,41 30,38.5 27.5,28.5" stroke="#5eb2c7" />
+              <polyline points="80,59 70,61.5 72.5,71.5" stroke="#5eb2c7" />
+              <polyline points="72.5,28.5 70,38.5 80,41" stroke="#5eb2c7" />
+              <polyline points="27.5,71.5 30,61.5 20,59" stroke="#5eb2c7" />
+            </g>
+            <circle cx="50" cy="50" r="4.2" fill="#e08250" />
+          </svg>
+        </button>
+
+        <div class="site-header__group">
+          <a href="#contact" class="site-header__link" data-i18n="navContact">Contacto</a>
+          <div class="lang-toggle" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-toggle__btn" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__inner">
+          <h2 id="hero-heading" class="hero__title title-sheen">NEUS GIL</h2>
+          <p class="hero__subtitle" data-i18n="heroSubtitle">
+            Frontend Developer · Full Stack Web Development Student
+          </p>
+          <p class="hero__bio" data-i18n="heroBio">
+            Construyo interfaces limpias, responsive y accesibles con HTML5, Sass (7-1 &amp; BEM), JavaScript ES6+ y Vite, uniendo rigor analítico y sensibilidad creativa.
+          </p>
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--primary" data-i18n="heroCtaWork">Ver Proyectos ↓</a>
+            <button id="btn-watch-cover-again" type="button" class="btn btn--ghost" data-i18n="heroCtaCover">
+              ✦ Repetir Cover
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT WITH EQUILIBRADO BAS-RELIEF -->
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <div class="about__relief-wrap" aria-hidden="true">
+          <picture>
+            <source media="(min-width: 768px)" srcset="./images/neus-relief-desktop.webp" type="image/webp" />
+            <img
+              id="relief-img"
+              src="./images/neus-relief-mobile.webp"
+              alt=""
+              width="820"
+              height="820"
+              loading="lazy"
+              decoding="async"
+              class="about__relief-img"
+            />
+          </picture>
+        </div>
+
+        <div class="about__spotlight" aria-hidden="true"></div>
+        <div class="about__scrim" aria-hidden="true"></div>
+
+        <div class="about__inner">
+          <header class="about__header">
+            <p class="section-kicker" data-i18n="aboutKicker">Sobre mí · Identidad &amp; Trayectoria</p>
+            <h2 id="about-heading" class="section-title" data-i18n="aboutTitle">
+              Código preciso con sensibilidad creativa
+            </h2>
+          </header>
+
+          <div class="about__layout">
+            <div class="about__space">
+              <div class="about__badge">
+                <p class="about__badge-title">Neus Gil · Madrid (Remote)</p>
+                <p class="about__badge-text" data-i18n="aboutBadgeText">
+                  HTML5 · Sass (7-1 &amp; BEM) · JS ES6+ · Vite · WCAG 2.2 AA · SEO Técnico
+                </p>
+              </div>
+            </div>
+
+            <div class="about__content">
+              <p class="about__lead" data-i18n="aboutParagraph">
+                Me estoy formando como Desarrolladora Web Full Stack en Conquer Blocks (Oct 2024 – Actualidad), combinando arquitectura Frontend moderna con una trayectoria previa en tecnología B2B (Ingram Micro), modelos de negocio (INCYDE), SEO &amp; Google Analytics y más de 7 años de continuidad en remoto.
+              </p>
+
+              <div class="about__pillars">
+                <article class="about__pillar">
+                  <span class="about__pillar-num about__pillar-num--copper">01 · FRONTEND CRAFT</span>
+                  <h3 class="about__pillar-title" data-i18n="p1Title">Sass 7-1, BEM &amp; WCAG 2.2 AA</h3>
+                  <p class="about__pillar-desc" data-i18n="p1Desc">
+                    Maquetación Mobile-First real, accesible y optimizada para SEO técnico y rendimiento.
+                  </p>
+                </article>
+
+                <article class="about__pillar">
+                  <span class="about__pillar-num about__pillar-num--cyan">02 · INTERACTIVITY</span>
+                  <h3 class="about__pillar-title" data-i18n="p2Title">JavaScript ES6+ &amp; Vite</h3>
+                  <p class="about__pillar-desc" data-i18n="p2Desc">
+                    Lógica modular, DOM, Drag &amp; Drop, i18n y builds limpios desplegados en GitHub Pages.
+                  </p>
+                </article>
+
+                <article class="about__pillar">
+                  <span class="about__pillar-num about__pillar-num--sand">03 · ANALYTICS &amp; BUSINESS</span>
+                  <h3 class="about__pillar-title" data-i18n="p3Title">Base Matemática &amp; Negocio</h3>
+                  <p class="about__pillar-desc" data-i18n="p3Desc">
+                    Matemáticas (UAB), ventas técnicas B2B, coordinación de proyectos y trabajo 100 % remoto.
+                  </p>
+                </article>
+
+                <article class="about__pillar">
+                  <span class="about__pillar-num about__pillar-num--copper">04 · NEXT STEP</span>
+                  <h3 class="about__pillar-title" data-i18n="p4Title">Evolución a Full Stack</h3>
+                  <p class="about__pillar-desc" data-i18n="p4Desc">
+                    Avanzando en Python, Django y consumo de APIs para añadir aplicaciones completas al portfolio.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK: 4 MONOLITHS + TECHNICAL CASE STUDIES -->
+      <section id="work" class="work" aria-labelledby="work-heading">
+        <svg class="work__contours" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-50,260 C200,120 420,400 660,240 C880,100 1040,340 1260,200" fill="none" stroke="#5eb2c7" stroke-width="1" />
+          <path d="M-50,290 C220,150 440,420 680,265 C900,125 1060,360 1260,230" fill="none" stroke="#d3bc96" stroke-width="0.9" />
+          <path d="M-50,230 C180,95 400,375 640,215 C860,75 1020,315 1260,175" fill="none" stroke="#e08250" stroke-width="0.8" />
+        </svg>
+
+        <div class="work__inner">
+          <header class="work__header">
+            <div>
+              <p class="section-kicker" data-i18n="workKicker">Proyectos Seleccionados · 01 — 04</p>
+              <h2 id="work-heading" class="section-title" data-i18n="workTitle">Galería &amp; Casos Técnicos</h2>
+            </div>
+            <p class="work__hint" data-i18n="workHint">
+              Selecciona cualquier proyecto para inspeccionar su caso técnico
+            </p>
+          </header>
+
+          <div id="monolith-grid" class="monoliths" role="tablist" aria-label="Selected projects"></div>
+
+          <article id="project-detail" class="case-study" role="tabpanel" aria-live="polite">
+            <svg class="case-study__compass" viewBox="0 0 600 420" aria-hidden="true">
+              <line x1="300" y1="0" x2="300" y2="420" stroke="#d3bc96" stroke-width="1" />
+              <line x1="0" y1="210" x2="600" y2="210" stroke="#d3bc96" stroke-width="1" />
+              <circle cx="300" cy="210" r="155" fill="none" stroke="#5eb2c7" stroke-width="1" />
+              <circle cx="300" cy="210" r="95" fill="none" stroke="#e08250" stroke-width="0.8" stroke-dasharray="4 6" />
+            </svg>
+
+            <div class="case-study__grid">
+              <div>
+                <div id="detail-visual" class="case-study__visual"></div>
+                <div id="detail-tags" class="case-study__tags"></div>
+              </div>
+
+              <div>
+                <p id="detail-kicker" class="case-study__kicker"></p>
+                <h3 id="detail-title" class="case-study__title"></h3>
+
+                <div class="case-study__steps">
+                  <div class="case-study__step">
+                    <span class="case-study__step-label case-study__step-label--challenge" data-i18n="lblChallenge">01 · Reto</span>
+                    <p id="case-challenge" class="case-study__step-text case-study__step-text--strong"></p>
+                  </div>
+                  <div class="case-study__step">
+                    <span class="case-study__step-label case-study__step-label--decisions" data-i18n="lblDecisions">02 · Decisiones técnicas</span>
+                    <p id="case-decisions" class="case-study__step-text"></p>
+                  </div>
+                  <div class="case-study__step">
+                    <span class="case-study__step-label case-study__step-label--outcome" data-i18n="lblOutcome">03 · Resultado</span>
+                    <p id="case-outcome" class="case-study__step-text"></p>
+                  </div>
+                </div>
+
+                <div class="case-study__actions">
+                  <a id="detail-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--compact">
+                    Live Demo ↗
+                  </a>
+                  <a id="detail-code" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">
+                    GitHub Code ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTACT FOOTER -->
+    <footer id="contact" class="site-footer">
+      <div class="site-footer__inner">
+        <p class="section-kicker" data-i18n="contactKicker">Hablemos</p>
+        <h2 class="section-title site-footer__title" data-i18n="contactTitle">¿Construimos algo juntos?</h2>
+
+        <div class="site-footer__links">
+          <a href="mailto:neussandra@outlook.com" class="btn btn--primary btn--compact">
+            neussandra@outlook.com
+          </a>
+          <a href="https://github.com/Neusgil" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">
+            github.com/Neusgil ↗
+          </a>
+          <a href="https://www.linkedin.com/in/neus-gil-dev" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">
+            linkedin.com/in/neus-gil-dev ↗
+          </a>
+        </div>
+
+        <p class="site-footer__copy">
+          © 2026 Neus Gil · Madrid, Spain · Code · Create · Learn · Grow
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

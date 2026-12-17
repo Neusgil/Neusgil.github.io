@@ -1,0 +1,210 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ==========================================================================
+// ABOUT SECTION · EQUILIBRADO BAS-RELIEF (#00242F) WITH INTERACTIVE SPOTLIGHT
+// ==========================================================================
+
+.about {
+  position: relative;
+  scroll-margin-top: 4.5rem;
+  background-color: $color-relief;
+  border-bottom: 1px solid $color-line;
+  padding-block: 4.5rem;
+  overflow: hidden;
+
+  @include respond(md) {
+    padding-block: 6rem;
+  }
+
+  &__relief-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    @include respond(md) {
+      justify-content: flex-start;
+      align-items: center;
+    }
+  }
+
+  &__relief-img {
+    width: 310px;
+    height: auto;
+    object-fit: contain;
+    margin-top: -0.5rem;
+    opacity: 0.54;
+    filter: contrast(1.08) brightness(1);
+    -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 45%, transparent 94%);
+    mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 45%, transparent 94%);
+    transition: opacity 0.45s ease, filter 0.45s ease, transform 0.35s ease-out;
+
+    @include respond(md) {
+      width: min(580px, 52vw);
+      margin-top: 0;
+      margin-left: -2%;
+      opacity: 0.64;
+      filter: contrast(1.10) brightness(1.01);
+    }
+  }
+
+  // Approved "Equilibrado" hover awakening: subtle at rest -> sculptural under ambient light!
+  &:hover &__relief-img {
+    @include respond(md) {
+      opacity: 0.76;
+      filter: contrast(1.14) brightness(1.06);
+    }
+  }
+
+  &__spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      440px circle at var(--mx, 26%) var(--my, 48%),
+      rgba(94, 178, 199, 0.18),
+      rgba(224, 130, 80, 0.06) 36%,
+      transparent 72%
+    );
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 36, 47, 0.2) 0%,
+      rgba(0, 36, 47, 0.84) 42%,
+      rgba(2, 22, 30, 0.96) 100%
+    );
+
+    @include respond(md) {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 36, 47, 0.14) 0%,
+        rgba(0, 36, 47, 0.56) 38%,
+        rgba(2, 22, 30, 0.90) 70%
+      );
+    }
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__header {
+    margin-bottom: 2.25rem;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+
+    @include respond(md) {
+      grid-template-columns: 5fr 7fr;
+      gap: 2.5rem;
+    }
+  }
+
+  &__space {
+    min-height: 13rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    @include respond(md) {
+      min-height: 26rem;
+    }
+  }
+
+  &__badge {
+    max-width: 19rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 0.5rem;
+    border: 1px solid $color-line;
+    background: rgba(2, 18, 24, 0.58);
+    backdrop-filter: blur(8px);
+  }
+
+  &__badge-title {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: $color-sand;
+    margin-bottom: 0.25rem;
+  }
+
+  &__badge-text {
+    font-size: 0.78rem;
+    color: $color-muted;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__lead {
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: $color-text;
+  }
+
+  &__pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+
+    @include respond(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__pillar {
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid $color-line;
+    background: rgba(2, 18, 24, 0.74);
+    backdrop-filter: blur(6px);
+    transition: border-color 0.25s ease;
+
+    &:hover {
+      border-color: $color-line-strong;
+    }
+  }
+
+  &__pillar-num {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.45rem;
+
+    &--copper { color: $color-copper; }
+    &--cyan { color: $color-cyan; }
+    &--sand { color: $color-sand; }
+  }
+
+  &__pillar-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $color-text;
+    margin-bottom: 0.3rem;
+  }
+
+  &__pillar-desc {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: $color-muted;
+  }
+}

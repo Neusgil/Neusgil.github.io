@@ -1,0 +1,45 @@
+// ==========================================================================
+// ABSTRACTS · DESIGN TOKENS & BREAKPOINTS
+// Ultra-dark petrol palette harmonized to the bas-relief portrait (#00242F)
+// ==========================================================================
+
+// Color Palette
+$color-abyss: #021218;
+$color-deep: #031a23;
+$color-relief: #00242f;
+$color-surface: #052531;
+$color-footer: #010d12;
+$color-curtain: #010c11;
+
+$color-text: #f3ede2;
+$color-muted: #a6c0cb;
+$color-sand: #d3bc96;
+$color-copper: #e08250;
+$color-copper-deep: #c86231;
+$color-cyan: #5eb2c7;
+$color-gold-glow: #ffe3b8;
+
+$color-line: rgba(211, 188, 150, 0.17);
+$color-line-strong: rgba(211, 188, 150, 0.30);
+$color-line-accent: rgba(224, 130, 80, 0.68);
+
+// Typography
+$font-serif: 'Cormorant Garamond', 'Didot', 'Bodoni MT', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+// Layout
+$container-max: 1120px;
+$gutter-mobile: 1.25rem;
+$gutter-desktop: 2.5rem;
+
+// Breakpoints (Mobile-First)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Motion
+$ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);

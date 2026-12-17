@@ -1,0 +1,121 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.monoliths {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding-block: 1.5rem;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &:hover .monolith:not(:hover):not(.monolith--active) {
+    opacity: 0.64;
+  }
+}
+
+.monolith {
+  position: relative;
+  width: 100%;
+  border: 1px solid $color-line;
+  background: linear-gradient(180deg, rgba(6, 36, 48, 0.92) 0%, rgba(2, 18, 24, 0.98) 100%);
+  height: 19rem;
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    height 0.44s $ease-snappy,
+    border-color 0.3s ease,
+    box-shadow 0.42s ease,
+    opacity 0.3s ease;
+
+  &:hover,
+  &--active {
+    height: 24rem;
+    border-color: $color-line-accent;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.56);
+    opacity: 1;
+    z-index: 5;
+  }
+
+  &__art {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 14.5rem;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition: opacity 0.38s ease, transform 0.45s $ease-snappy;
+    border: 1px solid $color-line;
+    overflow: hidden;
+    background: $color-abyss;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  }
+
+  &:hover &__art,
+  &--active &__art {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  &__emblem {
+    margin-block: auto;
+    padding-top: 1.25rem;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  &:hover &__emblem,
+  &--active &__emblem {
+    opacity: 0;
+    transform: scale(0.84);
+    pointer-events: none;
+  }
+
+  &__footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  &__name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: $color-text;
+    margin-bottom: 0.25rem;
+  }
+
+  &__num {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $color-copper;
+  }
+}

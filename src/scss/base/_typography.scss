@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+
+.title-sheen {
+  font-family: $font-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  background: linear-gradient(105deg, $color-text 28%, $color-copper 48%, #ffffff 52%, $color-sand 72%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheenSweep 5.8s ease-in-out 0.9s infinite;
+}
+
+.section-kicker {
+  font-family: $font-sans;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: $color-copper;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: $font-serif;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: $color-text;
+}
