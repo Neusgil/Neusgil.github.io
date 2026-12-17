@@ -1,0 +1,322 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.cover {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.25rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #062b38 0%, #02161e 52%, #010c11 100%);
+
+  @include respond(md) {
+    padding: 2.25rem 3rem;
+  }
+
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__frame {
+    pointer-events: none;
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid $color-line;
+
+    @include respond(md) {
+      inset: 1.5rem;
+    }
+  }
+
+  &__topbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: 0.5rem;
+  }
+
+  &__brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: $color-muted;
+  }
+
+  &__dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: $color-copper;
+  }
+
+  &__top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__skip {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: $color-sand;
+    opacity: 0.85;
+    padding: 0.35rem 0.65rem;
+    transition: opacity 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      color: $color-copper;
+    }
+  }
+
+  &__center {
+    position: relative;
+    z-index: 10;
+    margin-block: auto;
+    padding-block: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__star-hub {
+    position: relative;
+    width: 7.5rem;
+    height: 7.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.35rem;
+
+    @include respond(md) {
+      width: 9rem;
+      height: 9rem;
+    }
+  }
+
+  &__blast-ring {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    opacity: 0;
+
+    &--1 { border-color: $color-gold-glow; }
+    &--2 { border-color: $color-copper; }
+    &--3 { border-color: $color-cyan; }
+  }
+
+  &__star-core {
+    width: 5.75rem;
+    height: 5.75rem;
+
+    @include respond(md) {
+      width: 6.75rem;
+      height: 6.75rem;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__title-wrap {
+    overflow: hidden;
+    margin-bottom: 0.65rem;
+    padding: 0.12em 0.5rem;
+  }
+
+  &__title {
+    font-size: clamp(2.85rem, 8.2vw, 5.2rem);
+    line-height: 1.06;
+    letter-spacing: 0.16em;
+  }
+
+  &__role {
+    font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: $color-sand;
+    margin-bottom: 1.15rem;
+  }
+
+  &__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem 1.15rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.35rem;
+  }
+
+  &__email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: $color-text;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    opacity: 0.92;
+    transition: opacity 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      color: $color-copper;
+    }
+  }
+
+  &__email-icon {
+    color: $color-copper;
+  }
+
+  &__sep {
+    color: $color-sand;
+    opacity: 0.3;
+  }
+
+  &__ext-link {
+    color: $color-cyan;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  &__motto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.15rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: $color-copper;
+    margin-bottom: 2rem;
+
+    span[aria-hidden='true'] {
+      color: $color-sand;
+      opacity: 0.35;
+    }
+  }
+
+  &__bottom {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-inline: 0.5rem;
+  }
+
+  &__filament-track {
+    flex: 1;
+    height: 1px;
+    background: rgba(211, 188, 150, 0.16);
+    overflow: hidden;
+  }
+
+  &__filament-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, $color-cyan, $color-sand, $color-copper, $color-gold-glow);
+  }
+
+  &__replay {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid $color-line;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: $color-sand;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease, border-color 0.2s ease, transform 0.3s ease;
+
+    &--visible {
+      opacity: 0.85;
+      pointer-events: auto;
+    }
+
+    &:hover {
+      opacity: 1;
+      border-color: $color-copper;
+      transform: rotate(-45deg);
+    }
+  }
+
+  // Choreography Triggers (Identity & Contact FIRST -> Star Supernova at ~3.6s!)
+  &--playing {
+    .cover__title {
+      animation: maskTitleUp 0.9s $ease-editorial 0.08s both;
+    }
+
+    .cover__role {
+      animation: softRise 0.65s ease 0.32s both;
+    }
+
+    .cover__contact {
+      animation: softRise 0.65s ease 0.52s both;
+    }
+
+    .cover__motto {
+      animation: softRise 0.65s ease 0.72s both;
+    }
+
+    .cover__cta {
+      animation: softRise 0.65s ease 0.86s both;
+    }
+
+    .cover__star-core {
+      animation: starChargeAndBurst 3.1s $ease-snappy 0.9s both;
+    }
+
+    .cover__star-stroke {
+      stroke-dasharray: 380;
+      stroke-dashoffset: 380;
+      animation: drawStar 1.25s $ease-snappy 0.98s forwards;
+    }
+
+    .cover__blast-ring--1 {
+      animation: shockRingBlast 1.25s $ease-editorial 3.6s both;
+    }
+
+    .cover__blast-ring--2 {
+      animation: shockRingBlast 1.55s $ease-editorial 3.72s both;
+    }
+
+    .cover__blast-ring--3 {
+      animation: shockRingBlast 1.85s $ease-editorial 3.86s both;
+    }
+
+    .cover__filament-fill {
+      animation: filamentRun 4.3s linear forwards;
+    }
+  }
+}

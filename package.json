@@ -1,0 +1,17 @@
+{
+  "name": "neusgil-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Frontend Developer portfolio of Neus Gil — Vite, Sass (7-1 & BEM), ES6+ JavaScript, WCAG 2.2 AA, and bilingual ES/EN support.",
+  "author": "Neus Gil <neussandra@outlook.com>",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sass": "^1.105.0",
+    "vite": "^8.3.0"
+  }
+}

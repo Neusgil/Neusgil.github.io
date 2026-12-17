@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding-block: 4.5rem 5rem;
+  border-bottom: 1px solid $color-line;
+  background: radial-gradient(circle at 50% 35%, #052633 0%, $color-abyss 72%);
+
+  @include respond(md) {
+    padding-block: 5.5rem 6rem;
+  }
+
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 2;
+    max-width: 48rem;
+  }
+
+  &__title {
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+    letter-spacing: 0.16em;
+    line-height: 1.05;
+    margin-bottom: 0.85rem;
+  }
+
+  &__subtitle {
+    font-size: clamp(0.74rem, 1.3vw, 0.88rem);
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    color: $color-sand;
+    margin-bottom: 1.35rem;
+  }
+
+  &__bio {
+    max-width: 38rem;
+    margin-inline: auto;
+    font-size: 0.98rem;
+    color: $color-muted;
+    margin-bottom: 2rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+}

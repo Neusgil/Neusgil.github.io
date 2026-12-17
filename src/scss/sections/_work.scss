@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.work {
+  position: relative;
+  scroll-margin-top: 4.5rem;
+  background-color: $color-abyss;
+  border-bottom: 1px solid $color-line;
+  padding-block: 4.5rem 5.5rem;
+  overflow: hidden;
+
+  &__contours {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__hint {
+    font-size: 0.8rem;
+    color: $color-muted;
+  }
+}
