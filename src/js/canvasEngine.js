@@ -194,22 +194,22 @@ export function createCanvasEngine({ coverCanvas, heroCanvas, starHub, viewCover
         cctx.fill();
       }
 
-      // 3D Torus blooms smoothly from 0.9s -> peak at 3.6s -> serene settle after burst
+      // 3D Torus blooms smoothly from 0.9s -> peak at 3.6s -> stays grand & sculptural after burst
       const charge = Math.max(0, Math.min((elapsed - 0.9) / 2.7, 1));
-      const postCalm = elapsed > 3.9 ? Math.max(0.42, 1 - (elapsed - 3.9) * 0.36) : 1;
-      const sc = Math.min(w, h) / 650;
+      const postExpand = elapsed > 3.6 ? 1 + Math.min((elapsed - 3.6) * 0.14, 0.22) : 1;
+      const sc = Math.min(w, h) / 520;
 
       if (!reducedMotion) {
         drawTorusSculpture(
           cctx,
           starC.x,
           starC.y,
-          Math.max(sc, 0.68),
+          Math.max(sc, 0.88) * postExpand,
           t,
-          Math.min(charge * 1.35, 1) * postCalm,
+          Math.min(charge * 1.35, 1),
           mouseX,
           mouseY,
-          elapsed < 3.6 ? charge : 0
+          elapsed < 3.6 ? charge : 0.22
         );
       }
 
@@ -303,9 +303,10 @@ export function createCanvasEngine({ coverCanvas, heroCanvas, starHub, viewCover
 
     if (!viewHome.classList.contains('is-hidden') && !reducedMotion) {
       const w = heroCanvas.parentElement.offsetWidth || window.innerWidth;
-      const h = heroCanvas.parentElement.offsetHeight || 380;
+      const h = heroCanvas.parentElement.offsetHeight || 460;
+      const heroScale = Math.min(Math.max(w / 620, 0.95), 1.85);
       hctx.clearRect(0, 0, w, h);
-      drawTorusSculpture(hctx, w * 0.5, h * 0.5, 0.76, t * 0.75, 0.7, mouseX * 0.6, mouseY * 0.6);
+      drawTorusSculpture(hctx, w * 0.5, h * 0.5, heroScale, t * 0.72, 0.96, mouseX * 0.65, mouseY * 0.65, 0.28);
     }
 
     requestAnimationFrame(frame);
