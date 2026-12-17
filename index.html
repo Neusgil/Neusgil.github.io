@@ -405,14 +405,27 @@
         <h2 class="section-title site-footer__title" data-i18n="contactTitle">¿Construimos algo juntos?</h2>
 
         <div class="site-footer__links">
-          <a href="mailto:neussandra@outlook.com" class="btn btn--primary btn--compact">
-            neussandra@outlook.com
+          <button
+            id="btn-footer-copy-email"
+            type="button"
+            class="btn btn--primary btn--compact"
+            aria-live="polite"
+          >
+            <span aria-hidden="true">✉</span>
+            <span id="footer-copy-email-label">neussandra@outlook.com</span>
+          </button>
+          <a
+            href="mailto:neussandra@outlook.com?subject=Contacto%20desde%20Portfolio%20%E2%80%94%20Neus%20Gil"
+            class="btn btn--ghost btn--compact"
+            data-i18n="footerMailApp"
+          >
+            Abrir correo ↗
           </a>
           <a href="https://github.com/Neusgil" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">
-            github.com/Neusgil ↗
+            GitHub ↗
           </a>
           <a href="https://www.linkedin.com/in/neus-gil-dev" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--compact">
-            linkedin.com/in/neus-gil-dev ↗
+            LinkedIn ↗
           </a>
         </div>
 
