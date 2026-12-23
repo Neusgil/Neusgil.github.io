@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Personal Frontend Developer portfolio of Neus Gil — Vite, Sass (7-1 & BEM), ES6+ JavaScript, WCAG 2.2 AA, and bilingual ES/EN support.",
-  "author": "Neus Gil <neussandra@outlook.com>",
+  "author": "Neus Gil <contact@neusgil.dev>",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

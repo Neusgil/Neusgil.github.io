@@ -114,11 +114,11 @@ export function initCoverController({
   // One-click copy email in Cover
   copyEmailBtn.addEventListener('click', () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText('neussandra@outlook.com').catch(() => {});
+      navigator.clipboard.writeText('contact@neusgil.dev').catch(() => {});
     }
     copyEmailLabel.textContent = i18n.t('copied');
     setTimeout(() => {
-      copyEmailLabel.textContent = 'neussandra@outlook.com';
+      copyEmailLabel.textContent = 'contact@neusgil.dev';
     }, 1800);
   });
 
