@@ -53,11 +53,11 @@ const footerCopyLabel = document.getElementById('footer-copy-email-label');
 if (footerCopyBtn && footerCopyLabel) {
   footerCopyBtn.addEventListener('click', () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText('neussandra@outlook.com').catch(() => {});
+      navigator.clipboard.writeText('contact@neusgil.dev').catch(() => {});
     }
     footerCopyLabel.textContent = i18n.t('copied');
     setTimeout(() => {
-      footerCopyLabel.textContent = 'neussandra@outlook.com';
+      footerCopyLabel.textContent = 'contact@neusgil.dev';
     }, 1800);
   });
 }
