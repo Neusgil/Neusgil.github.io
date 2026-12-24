@@ -1,7 +1,15 @@
 export const I18N = {
   es: {
     pageTitle: 'Neus Gil — Frontend Developer & Full Stack Student',
+    metaDescription:
+      'Portfolio de Neus Gil, desarrolladora Frontend en Madrid (remoto): HTML5, Sass (7-1 & BEM), JavaScript ES6+, Vite, accesibilidad WCAG 2.2 AA y SEO técnico.',
     skipLink: 'Saltar al contenido',
+    ariaCover: 'Presentación de marca de Neus Gil',
+    ariaLangSwitcher: 'Selector de idioma',
+    ariaPrimaryNav: 'Navegación principal',
+    ariaProjectsList: 'Proyectos seleccionados',
+    ariaReplayIntro: 'Repetir introducción',
+    ariaHomeLogo: 'Volver al Cover de presentación',
     coverSkip: 'Saltar →',
     coverRole: 'Frontend Developer · Full Stack Student',
     enterPortfolio: 'Entrar al Portfolio →',
@@ -36,10 +44,19 @@ export const I18N = {
     contactKicker: 'Hablemos',
     contactTitle: '¿Construimos algo juntos?',
     footerMailApp: 'Abrir correo ↗',
+    footerMailSubject: 'Contacto desde Portfolio — Neus Gil',
   },
   en: {
     pageTitle: 'Neus Gil — Frontend Developer & Full Stack Student',
+    metaDescription:
+      'Portfolio of Neus Gil, Frontend Developer in Madrid (remote): HTML5, Sass (7-1 & BEM), ES6+ JavaScript, Vite, WCAG 2.2 AA accessibility, and Technical SEO.',
     skipLink: 'Skip to content',
+    ariaCover: 'Neus Gil brand introduction',
+    ariaLangSwitcher: 'Language switcher',
+    ariaPrimaryNav: 'Primary navigation',
+    ariaProjectsList: 'Selected projects',
+    ariaReplayIntro: 'Replay introduction',
+    ariaHomeLogo: 'Return to brand cover',
     coverSkip: 'Skip →',
     coverRole: 'Frontend Developer · Full Stack Student',
     enterPortfolio: 'Enter Portfolio →',
@@ -74,5 +91,6 @@ export const I18N = {
     contactKicker: "Let's Connect",
     contactTitle: 'Shall we build something together?',
     footerMailApp: 'Open mail app ↗',
+    footerMailSubject: 'Contact from Portfolio — Neus Gil',
   },
 };

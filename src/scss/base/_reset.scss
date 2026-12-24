@@ -51,6 +51,11 @@ button {
   @include focus-ring;
 }
 
+#main-content:focus,
+#view-cover:focus {
+  outline: none;
+}
+
 // WCAG 2.2 AA Skip Link
 .skip-link {
   position: fixed;
