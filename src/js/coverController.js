@@ -15,6 +15,8 @@ export function initCoverController({
   i18n,
 }) {
   let transitioning = false;
+  const mainContent = document.getElementById('main-content');
+  const skipLink = document.querySelector('.skip-link');
 
   canvasEngine.setOnSequenceComplete(() => {
     replayBtn.classList.add('cover__replay--visible');
@@ -28,10 +30,13 @@ export function initCoverController({
     viewCover.classList.add('cover--playing');
   }
 
-  function showHomeImmediate() {
+  function showHomeImmediate({ focusMain = false } = {}) {
     viewCover.classList.add('is-hidden');
     viewHome.classList.remove('is-hidden');
     canvasEngine.resize();
+    if (focusMain && mainContent) {
+      mainContent.focus({ preventScroll: true });
+    }
   }
 
   function transitionTo(target, { withBurst = false } = {}) {
@@ -59,6 +64,9 @@ export function initCoverController({
 
         if (target === 'cover') {
           replayCover();
+          viewCover.focus({ preventScroll: true });
+        } else if (mainContent) {
+          mainContent.focus({ preventScroll: true });
         }
 
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -70,6 +78,18 @@ export function initCoverController({
         }, 600);
       }, 420);
     }, burstDelay);
+  }
+
+  // WCAG 2.4.1: Skip-link works reliably even when triggered while on the Cover
+  if (skipLink) {
+    skipLink.addEventListener('click', (e) => {
+      if (!viewCover.classList.contains('is-hidden')) {
+        e.preventDefault();
+        sessionStorage.setItem(SESSION_SEEN_KEY, '1');
+        showHomeImmediate({ focusMain: true });
+        if (mainContent) mainContent.scrollIntoView({ behavior: 'instant' });
+      }
+    });
   }
 
   // Returning within the same session (or arriving via #home / #about / #work / #contact) goes straight to Home

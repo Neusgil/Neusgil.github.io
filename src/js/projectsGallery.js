@@ -18,7 +18,7 @@ export function createProjectsGallery({ gridEl, detailEl, i18n }) {
     const lang = i18n.getLang();
     const copy = project[lang];
 
-    visualEl.innerHTML = `<img src="${project.image}" alt="${copy.alt}" width="960" height="580" loading="lazy" decoding="async" />`;
+    visualEl.innerHTML = `<img src="${project.image}" alt="${copy.alt}" width="${project.width}" height="${project.height}" loading="lazy" decoding="async" />`;
     kickerEl.textContent = `${project.num} · ${copy.kicker}`;
     titleEl.textContent = project.name;
     challengeEl.textContent = copy.challenge;
@@ -32,13 +32,28 @@ export function createProjectsGallery({ gridEl, detailEl, i18n }) {
       .join('');
   }
 
-  function selectProject(index, { scrollToDetail = false } = {}) {
+  function updateMonolithAlts() {
+    const lang = i18n.getLang();
+    gridEl.querySelectorAll('.monolith__art img').forEach((img, idx) => {
+      const project = PROJECTS[idx];
+      if (project) img.alt = project[lang].alt;
+    });
+  }
+
+  function selectProject(index, { scrollToDetail = false, focusTab = false } = {}) {
     activeIndex = index;
-    gridEl.querySelectorAll('.monolith').forEach((card, i) => {
+    const cards = gridEl.querySelectorAll('.monolith');
+    cards.forEach((card, i) => {
       const isActive = i === index;
       card.classList.toggle('monolith--active', isActive);
       card.setAttribute('aria-selected', String(isActive));
+      card.tabIndex = isActive ? 0 : -1;
     });
+
+    if (focusTab && cards[index]) {
+      cards[index].focus();
+    }
+
     updateDetail();
 
     if (scrollToDetail) {
@@ -57,10 +72,11 @@ export function createProjectsGallery({ gridEl, detailEl, i18n }) {
       card.setAttribute('role', 'tab');
       card.setAttribute('aria-selected', String(idx === activeIndex));
       card.setAttribute('aria-controls', 'project-detail');
+      card.tabIndex = idx === activeIndex ? 0 : -1;
 
       card.innerHTML = `
         <div class="monolith__art">
-          <img src="${project.image}" alt="${project[lang].alt}" loading="lazy" decoding="async" />
+          <img src="${project.image}" alt="${project[lang].alt}" width="${project.width}" height="${project.height}" loading="lazy" decoding="async" />
         </div>
         <div class="monolith__emblem">${project.emblem}</div>
         <div class="monolith__footer">
@@ -72,6 +88,22 @@ export function createProjectsGallery({ gridEl, detailEl, i18n }) {
       card.addEventListener('mouseenter', () => selectProject(idx));
       card.addEventListener('focus', () => selectProject(idx));
       card.addEventListener('click', () => selectProject(idx, { scrollToDetail: true }));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectProject((idx + 1) % PROJECTS.length, { focusTab: true });
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectProject((idx - 1 + PROJECTS.length) % PROJECTS.length, { focusTab: true });
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          selectProject(0, { focusTab: true });
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          selectProject(PROJECTS.length - 1, { focusTab: true });
+        }
+      });
+
       gridEl.appendChild(card);
     });
 
@@ -81,6 +113,9 @@ export function createProjectsGallery({ gridEl, detailEl, i18n }) {
   renderMonoliths();
 
   return {
-    refreshLanguage: updateDetail,
+    refreshLanguage() {
+      updateMonolithAlts();
+      updateDetail();
+    },
   };
 }
